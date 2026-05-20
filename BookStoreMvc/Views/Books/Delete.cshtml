@@ -1,0 +1,30 @@
+@model BookStoreMvc.Models.Book
+
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<div class="duo-detail-card duo-card">
+    <h1 class="page-title mb-3">Delete book</h1>
+    <p class="page-subtitle mb-4">Are you sure you want to remove this book from your sample library?</p>
+
+    <dl class="row mb-4">
+        <dt class="col-sm-3">Title</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Author</dt>
+        <dd class="col-sm-9">@Model.Author</dd>
+
+        <dt class="col-sm-3">Price</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("N0")</dd>
+
+        <dt class="col-sm-3">Category</dt>
+        <dd class="col-sm-9">@Model.Category?.Name</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post" class="duo-actions">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

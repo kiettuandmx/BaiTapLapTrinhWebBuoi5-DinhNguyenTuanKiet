@@ -1,0 +1,67 @@
+@model BookStoreMvc.Models.Book
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<div class="duo-form-card duo-card">
+    <h1 class="page-title mb-3">Edit your book</h1>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ImageUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Author" class="form-label"></label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Current Image</label>
+            <div class="mb-2">
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Title" class="book-thumb" style="width:100px;height:130px;" />
+                }
+                else
+                {
+                    <div class="book-thumb-empty" style="width:100px;height:130px;">No image</div>
+                }
+            </div>
+            <label for="imageFile" class="form-label">Choose New Image</label>
+            <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".png,.jpg,.jpeg,.webp" />
+            <div class="form-text">If you do not choose a new file, the current image will be kept.</div>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="CategoryId" class="form-label"></label>
+            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="duo-actions">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

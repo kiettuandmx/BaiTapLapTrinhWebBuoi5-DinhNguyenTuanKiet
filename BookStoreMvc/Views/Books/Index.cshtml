@@ -1,0 +1,80 @@
+@model IEnumerable<BookStoreMvc.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+    var categoryStatistics = ViewBag.CategoryStatistics as IEnumerable<dynamic>;
+}
+
+<div class="duo-hero">
+    <div>
+        <h1 class="page-title">Read. learn. grow.</h1>
+        <p class="page-subtitle">Manage your sample bookstore with a bright, simple, and friendly layout.</p>
+    </div>
+    <div class="duo-actions">
+        <a asp-action="Create" class="btn btn-primary">Create New</a>
+    </div>
+</div>
+
+<div class="duo-grid">
+    <div class="duo-card-tight">
+        <div class="duo-card-header">Book Statistics By Category</div>
+        <div class="pb-2 pt-2">
+        @if (categoryStatistics != null)
+        {
+            foreach (var item in categoryStatistics)
+            {
+                <div class="duo-stat-item">
+                    @item.CategoryName (@item.TotalBooks)
+                </div>
+            }
+        }
+        </div>
+    </div>
+    <div class="duo-card-tight overflow-hidden">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Title)</th>
+                    <th>@Html.DisplayNameFor(model => model.Author)</th>
+                    <th>@Html.DisplayNameFor(model => model.Price)</th>
+                    <th>Image</th>
+                    <th>Category</th>
+                    <th style="width: 180px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@item.Title</td>
+                    <td>@item.Author</td>
+                    <td>@item.Price.ToString("N0")</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.Title" class="book-thumb" />
+                        }
+                        else
+                        {
+                            <div class="book-thumb-empty">No image</div>
+                        }
+                    </td>
+                    <td>@item.Category?.Name</td>
+                    <td>
+                        <div class="duo-inline-actions">
+                            <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        @if (!Model.Any())
+        {
+            <div class="p-4 text-secondary">No books found. Click "Create New" to add the first book.</div>
+        }
+    </div>
+</div>
